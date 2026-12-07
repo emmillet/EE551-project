@@ -166,6 +166,37 @@ The images are used unmodified for educational, non-commercial testing and demon
 
 Uses Pillow quantization with K-means refinement and frequency and RGB distance scoring to generate diverse palettes. A smaller image is used for faster color extraction, while proportions are calculated using the original image. The results are stored in a `ColorPalette` object, sorted from most to least dominant.
 
+## Project Requirements
+
+### Part 1
+
+| Requirement | Implementation |
+|---|---|
+| Two Classes | `ImageAnalyzer` loads images, processes pixel data, and extracts dominant colors. `ColorPalette` stores the extracted colors and proportions, provides RGB and HEX representations, and manages palette exports. |
+| Class Relationship | Composition is implemented through `ImageAnalyzer` creating and maintaining a `ColorPalette` object representing the extracted colors. |
+| Two Functions | `extract_dominant_colors()` analyzes image pixels to identify the requested number of colors, and `export_palette()` saves the extracted colors and proportions to a CSV file. |
+| Two Advanced Python Libraries | Pillow loads and processes images, while NumPy handles numerical operations on pixel arrays for dominant-color extraction and proportion calculations. Matplotlib is additionally used for visualization. |
+| Two Exception-Handling Scenarios | Invalid or unsupported image files and invalid user inputs, such as requesting zero colors, are handled. Additional exception handling addresses empty palettes and invalid CSV output paths. |
+| Two Pytest Test Cases | Pytest tests verify RGB-to-HEX conversion and dominant-color extraction using known test images. Additional tests verify color proportions, composition, palette operations, CSV export, and exception handling. |
+| Data Input and Output | JPG and PNG image files are read as input, and generated palettes are exported to CSV files containing RGB values, HEX codes, and color proportions. |
+| Two Loops | A `for` loop in `__str__()` processes each extracted color to generate a readable palette description. A second `for` loop in `export_palette()` writes each formatted color record to a CSV file. |
+| Two Conditional Statements | Conditional statements are used for color-count validation, empty palette detection, and CSV output path validation. |
+| Mutable Data Types | Lists store palette colors and formatted color records, while dictionaries store RGB colors and their corresponding percentages. |
+| Immutable Data Types | Tuples represent RGB values, strings represent HEX codes, integers represent requested color counts, and floats represent color percentages. |
+| Operator Overloading | `__str__()` provides a readable description of the generated palette, `__getitem__()` allows individual colors and proportions to be accessed through indexing, and `__len__()` returns the number of colors in the palette. |
+| Documentation | Modules, classes, and functions include docstrings and meaningful comments explaining their purpose and functionality. |
+| Standalone Execution | The `if __name__ == "__main__":` statement supports standalone execution and testing. |
+
+### Part 2
+
+| Requirement | Implementation |
+|---|---|
+| List Comprehension | A list comprehension in `format_colors()` generates a formatted list of dictionaries containing each extracted color's RGB value, HEX code, and percentage for visualization and export. |
+| Built-in Python Module | `pathlib` is used to manage image file paths and exported palette file locations. The `csv` module is additionally used to write palette data to CSV files. |
+| Linear Data Structure | NumPy arrays store and process image pixel data during color analysis, dominant-color extraction, and proportion calculations. |
+| Special Function | `map()` is used in `format_colors()` to apply the `rgb_to_hex()` function across all extracted RGB colors. |
+
+
 ## Group Contributions
 Emma:
 - Developed image loading and RGB pixel analysis using Pillow and NumPy.
@@ -189,6 +220,9 @@ Julia:
 - Implemented __len__() for palette sizing purporses.
 - Used map() to convert RGB values to HEX codes.
 - Used list comprehension to format palette data.
+- Developed Pytest tests for color storage, color proportions, special methods, and formatted RGB and HEX representations.
+- Added edge case tests for empty palettes and invalid palette indices.
+- Documented how the project fulfills the Part 1 and Part 2 programming requirements in the README.
 
 Drashti:
 - Implemented `export_palette()` to save RGB, HEX, and percentages to CSV using pathlib.
@@ -199,7 +233,6 @@ Drashti:
 
 
 ## Next group tasks
-- Add Pytest tests for palette operations and integration
 - Update README with this info as we go: 
     Project title
     Project description, including project overview and functionalities
