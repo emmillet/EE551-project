@@ -28,7 +28,7 @@ def test_str(palette):
   expected = (
       "Color Palette:\n"
       "RGB: (255, 0, 0), Percentage: 70.00%\n"
-      "RGB: (0, 0, 255), Percetage: 30.00%\n"
+      "RGB: (0, 0, 255), Percentage: 30.00%\n"
   )
   assert str(palette) == expected
 
@@ -62,7 +62,7 @@ def test_format_colors(palette):
             "Percentage": 30.0
         }
     ]
-    assert palette.format_colors() == expected
+  assert palette.format_colors() == expected
 
 def test_empty_palette():
   """ Tests ColorPalette methods when no colors are stored."""

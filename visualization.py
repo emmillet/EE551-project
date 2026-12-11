@@ -100,4 +100,4 @@ if __name__ == "__main__":
 
     sample = Path(__file__).parent / "images" / "Quebrada_de_las_Conchas_04.jpg"
     colors = ImageAnalyzer(sample).extract_dominant_colors(6)
-    show_palette(sample, ColorPalette(colors), title=sample.name)
+    show_palette(sample, colors, title=sample.name)

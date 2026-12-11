@@ -1,6 +1,9 @@
 # Image Color Palette Generator
+Group Members: Emma Millet , emillet@stevens.edu , 20014914 | Julia Green, jgreen2@stevens.edu, 20024984 | Drashti Darji, ddarji3@stevens.edu , 20044341
 
-Description to be written here 
+The Image Color Palette Generator is a Python program that extracts dominant colors from JPG and PNG images. Users can choose the number of colors, view their RGB and HEX values and percentages, and export the palette to CSV. The interactive notebook also allows users to preview images and copy HEX codes directly.
+
+The program is intended to help artists, designers, and photographers create color palettes from images.
 
 ## Dependencies
 
@@ -69,6 +72,8 @@ With the environment activated, from the project folder:
 python -m pytest -v
 ```
 
+The tests cover image loading, color extraction, proportions, RGB-to-HEX conversion, palette methods, CSV exporting, and the full image-to-CSV workflow. Run the tests after installing the dependencies to check that the project is working correctly.
+
 ## Project Structure
 
 ```text
@@ -89,7 +94,9 @@ python -m pytest -v
 ├── tests/
 │   ├── test_image_analyzer.py
 │   ├── test_color_palette.py
-│   └── test_color_utils.py
+│   ├── test_color_palette_methods.py
+│   ├── test_color_utils.py
+│   └── test_integration.py
 │
 ├── requirements.txt
 ├── README.md
@@ -115,6 +122,8 @@ python -m pytest -v
 - `tests/test_image_analyzer.py` — Tests image loading, pixel analysis, color extraction, proportions, and error handling.
 - `tests/test_color_utils.py` — Tests RGB-to-HEX conversion and input validation.
 - `tests/test_color_palette.py` — Tests CSV export values, folder creation, overwriting, and error handling for invalid output paths.
+- `tests/test_color_palette_methods.py` — Tests color storage, proportions, special methods, formatting, and edge cases.
+- `tests/test_integration.py` — Tests the complete workflow from image loading and palette generation to visualization and CSV export.
 
 ### Other Files
 - `requirements.txt` — Required Python libraries.
@@ -158,7 +167,6 @@ palette.export_palette("output/palette.csv")  # RGB, HEX, Percentage columns
 |---|---|---|---|
 | `images/Quebrada_de_las_Conchas_04.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Quebrada_de_las_Conchas_04.jpg) | Bernard Gagnon | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `images/Emosson_Construction.jpg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Emosson_Construction.jpg) | Unknown, possibly Heinz Baumann, Comet Photo AG (Zürich) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| `images/sample.png` | Sample Pantone color palette | — | Used for testing only |
 
 The images are used unmodified for educational, non-commercial testing and demonstration.
 
@@ -210,6 +218,8 @@ Emma:
 - Updated existing tests after ColorPalette integration and added a composition test.
 - Integrated image analysis, palette visualization, and CSV export into the main notebook.
 - Created an interactive interface with image previews, color selection, HEX copying, and palette navigation.
+- Added integration tests for image loading, palette generation, visualization, and CSV export.
+- Tested the project in a clean Python environment and corrected integration issues.
 
 Julia:
 - Created ColorPalette class to store dominant RGB colors and their percentages.
@@ -217,7 +227,7 @@ Julia:
 - Integrated ColorPalette with ImageAnalyzer using composition.
 - Implemented __str__() for palette information.
 - Implemented __getitem__() for indexing colors and proportions.
-- Implemented __len__() for palette sizing purporses.
+- Implemented __len__() for palette sizing purposes.
 - Used map() to convert RGB values to HEX codes.
 - Used list comprehension to format palette data.
 - Developed Pytest tests for color storage, color proportions, special methods, and formatted RGB and HEX representations.
@@ -233,13 +243,12 @@ Drashti:
 
 
 ## Next group tasks
-- Update README with this info as we go: 
-    Project title
-    Project description, including project overview and functionalities
-    Project file/module structure
-    Project dependencies/environments/libraries, and how to install them on Windows or Mac. For Jupyter Notebook, specify the kernel information
-    How the project requirements (both Parts 1 and 2) and grading rubrics (on page 3) are met
-    Step-by-step and detailed instructions on how to run the program on Windows or Mac.
-    Group member names, emails, and Stevens IDs
-    Main contributions of each group member
-    Project Video - YouTube Unlisted Link
+Record and edit the 3–4-minute project video
+
+Upload the video to YouTube as Unlisted
+
+Add the video link to the README
+
+Verify the repository is public and all project files are included
+
+Submit the GitHub repository link to Canvas

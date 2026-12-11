@@ -73,7 +73,7 @@ class ImageAnalyzer:
                 for i in order}
     
     def extract_dominant_colors(self, num_colors):
-        """Return a dictionary of dominant RGB colors and percentages, sorted by dominance."""
+        """Return a ColorPalette with colors sorted by their proportions."""
         if isinstance(num_colors, bool) or not isinstance(num_colors, int):
             raise ValueError("Number of colors must be an integer.")
 
